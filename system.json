@@ -1,0 +1,35 @@
+{
+  "id": "kids-on-brooms",
+  "title": "Kids on Brooms",
+  "description": "A Foundry VTT system for the Kids on Brooms RPG.",
+  "version": "1.0.0",
+  "library": false,
+  "manifest": "",
+  "download": "",
+  "authors": [
+    {
+      "name": "Luke Preston"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "scripts": [],
+  "esmodules": [
+    "module/kids-on-brooms.mjs"
+  ],
+  "styles": [
+    "css/kids-on-brooms.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "packs": [],
+  "primaryTokenAttribute": "stats.grit.value",
+  "template": "template.json"
+}

@@ -1,0 +1,52 @@
+{
+  "Actor": {
+    "types": ["character"],
+    "character": {
+      "stats": {
+        "brains": { "value": "d4", "magic": 0, "label": "KOB.StatBrains" },
+        "brawn": { "value": "d4", "magic": 0, "label": "KOB.StatBrawn" },
+        "fight": { "value": "d4", "magic": 0, "label": "KOB.StatFight" },
+        "flight": { "value": "d4", "magic": 0, "label": "KOB.StatFlight" },
+        "charm": { "value": "d4", "magic": 0, "label": "KOB.StatCharm" },
+        "grit": { "value": "d4", "magic": 0, "label": "KOB.StatGrit" }
+      },
+      "adversity": {
+        "value": 3,
+        "min": 0
+      },
+      "details": {
+        "trope": "",
+        "grade": "",
+        "age": "",
+        "pronouns": "",
+        "fear": "",
+        "motivation": "",
+        "description": ""
+      },
+      "broom": {
+        "name": "",
+        "look": "",
+        "benefit": ""
+      },
+      "wand": {
+        "wood": "",
+        "core": ""
+      },
+      "familiar": "",
+      "schoolbag": ""
+    }
+  },
+  "Item": {
+    "types": ["strength", "flaw", "equipment"],
+    "strength": {
+      "description": ""
+    },
+    "flaw": {
+      "description": ""
+    },
+    "equipment": {
+      "description": "",
+      "quantity": 1
+    }
+  }
+}

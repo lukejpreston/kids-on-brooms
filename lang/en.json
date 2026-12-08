@@ -1,0 +1,18 @@
+{
+  "KOB": {
+    "StatBrains": "Brains",
+    "StatBrawn": "Brawn",
+    "StatFight": "Fight",
+    "StatFlight": "Flight",
+    "StatCharm": "Charm",
+    "StatGrit": "Grit",
+    "AdversityTokens": "Adversity Tokens",
+    "Trope": "Trope",
+    "Grade": "Grade",
+    "Age": "Age",
+    "Pronouns": "Pronouns",
+    "Fear": "Fear",
+    "Motivation": "Motivation",
+    "Description": "Description"
+  }
+}
