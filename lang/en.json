@@ -14,6 +14,18 @@
     "Fear": "Fear",
     "Motivation": "Motivation",
     "Description": "Description",
-    "Inventory": "Inventory"
+    "Inventory": "Inventory",
+    "YourBroom": "YOUR BROOM",
+    "BroomName": "NAME",
+    "BroomLook": "LOOK",
+    "BroomBenefit": "MECHANICAL BENEFIT",
+    "YourWand": "YOUR WAND",
+    "WandWood": "WOOD",
+    "WandCore": "CORE",
+    "AnimalFamiliar": "ANIMAL FAMILIAR",
+    "Schoolbag": "SCHOOLBAG",
+    "TropeQuestions": "TROPE QUESTIONS",
+    "TropeQuestionsHint": "Share these answers with the GM",
+    "Strengths": "STRENGTHS"
   }
 }
