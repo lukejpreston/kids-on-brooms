@@ -26,25 +26,23 @@
     <div class="tab stats" data-group="primary" data-tab="stats">
       <div class="stats-grid">
         {{#each system.stats as |stat id|}}
-        <div class="stat-box">
-          <label class="stat-label rollable" data-roll="{{stat.value}}" data-label="{{localize stat.label}}">{{localize stat.label}}</label>
-          <select name="system.stats.{{id}}.value">
-            {{selectOptions ../config.diceTypes selected=stat.value}}
-            <option value="d4" {{#if (eq stat.value "d4")}}selected{{/if}}>d4</option>
-            <option value="d6" {{#if (eq stat.value "d6")}}selected{{/if}}>d6</option>
-            <option value="d8" {{#if (eq stat.value "d8")}}selected{{/if}}>d8</option>
-            <option value="d10" {{#if (eq stat.value "d10")}}selected{{/if}}>d10</option>
-            <option value="d12" {{#if (eq stat.value "d12")}}selected{{/if}}>d12</option>
-            <option value="d20" {{#if (eq stat.value "d20")}}selected{{/if}}>d20</option>
-          </select>
-          <div class="magic-bonus">
-            <label>Magic</label>
-            <input type="number" name="system.stats.{{id}}.magic" value="{{stat.magic}}"/>
+          <div class="stat-box">
+            <label class="stat-label rollable" data-roll="{{stat.value}}" data-label="{{localize stat.label}}">{{localize stat.label}}</label>
+            <select name="system.stats.{{id}}.value">
+              <option value="d4" {{#if (eq stat.value "d4")}}selected{{/if}}>d4</option>
+              <option value="d6" {{#if (eq stat.value "d6")}}selected{{/if}}>d6</option>
+              <option value="d8" {{#if (eq stat.value "d8")}}selected{{/if}}>d8</option>
+              <option value="d10" {{#if (eq stat.value "d10")}}selected{{/if}}>d10</option>
+              <option value="d12" {{#if (eq stat.value "d12")}}selected{{/if}}>d12</option>
+              <option value="d20" {{#if (eq stat.value "d20")}}selected{{/if}}>d20</option>
+            </select>
+            <div class="magic-bonus">
+              <label>Magic</label>
+              <input type="number" name="system.stats.{{id}}.magic" value="{{stat.magic}}"/>
+            </div>
           </div>
-        </div>
         {{/each}}
       </div>
-
       <div class="adversity-tokens">
         <label>{{localize "KOB.AdversityTokens"}}</label>
         <input type="number" name="system.adversity.value" value="{{system.adversity.value}}"/>
@@ -73,27 +71,6 @@
       <div class="detail-field">
         <label>{{localize "KOB.Description"}}</label>
         {{editor system.details.description target="system.details.description" button=true owner=owner editable=editable}}
-      </div>
-    </div>
-
-    <div class="tab inventory" data-group="primary" data-tab="inventory">
-      <!-- To be expanded with item lists -->
-      <div class="broom-wand">
-        <h3>Broom & Wand</h3>
-        <div class="broom-details">
-          <label>Broom Name</label>
-          <input type="text" name="system.broom.name" value="{{system.broom.name}}"/>
-          <label>Look</label>
-          <input type="text" name="system.broom.look" value="{{system.broom.look}}"/>
-          <label>Benefit</label>
-          <input type="text" name="system.broom.benefit" value="{{system.broom.benefit}}"/>
-        </div>
-        <div class="wand-details">
-          <label>Wand Wood</label>
-          <input type="text" name="system.wand.wood" value="{{system.wand.wood}}"/>
-          <label>Core</label>
-          <input type="text" name="system.wand.core" value="{{system.wand.core}}"/>
-        </div>
       </div>
     </div>
   </section>
