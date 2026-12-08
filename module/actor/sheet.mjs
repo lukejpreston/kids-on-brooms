@@ -18,10 +18,8 @@ export class KidsOnBroomsActorSheet extends ActorSheet {
   getData() {
     const context = super.getData();
     const actorData = context.data;
-
     context.system = actorData.system;
     context.flags = actorData.flags;
-
     return context;
   }
 
@@ -30,7 +28,7 @@ export class KidsOnBroomsActorSheet extends ActorSheet {
     super.activateListeners(html);
 
     // Rollable stats
-    html.find(".rollable").click(this._onRoll.bind(this));
+    html.find(".roll-stat").click(this._onRoll.bind(this));
   }
 
   /**
@@ -44,13 +42,17 @@ export class KidsOnBroomsActorSheet extends ActorSheet {
     const dataset = element.dataset;
 
     if (dataset.roll) {
-      const label = dataset.label ? `Rolling ${dataset.label}` : '';
-      const roll = new Roll(dataset.roll, this.actor.getRollData());
+      const magic = Number(dataset.magic) || 0;
+      const formula = magic > 0 ? `1${dataset.roll} + ${magic}` : `1${dataset.roll}`;
+      const baseLabel = dataset.label ? `Rolling ${dataset.label}` : "";
+      const flavor = magic > 0 ? `${baseLabel} (Magic +${magic})`.trim() : baseLabel;
+
+      const roll = new Roll(formula, this.actor.getRollData());
       await roll.evaluate();
       await roll.toMessage({
         speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-        flavor: label,
-        rollMode: game.settings.get('core', 'rollMode'),
+        flavor,
+        rollMode: game.settings.get("core", "rollMode")
       });
     }
   }
