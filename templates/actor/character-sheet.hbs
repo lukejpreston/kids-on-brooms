@@ -27,7 +27,10 @@
         {{#each system.stats as |stat id|}}
           <div class="stat-box">
             <label class="stat-label" data-stat="{{id}}">{{localize stat.label}}</label>
-            <button type="button" class="roll-stat" data-roll="{{stat.value}}" data-stat-bonus="{{stat.stat}}" data-magic="{{stat.magic}}" data-label="{{localize stat.label}}" data-stat="{{id}}">Roll {{stat.value}}</button>
+            <div class="roll-buttons">
+              <button type="button" class="roll-stat" data-roll="{{stat.value}}" data-stat-bonus="{{stat.stat}}" data-label="{{localize stat.label}}" data-stat="{{id}}">Roll {{stat.value}}</button>
+              <button type="button" class="roll-magic" data-roll="{{stat.value}}" data-magic-die="d4" data-stat-bonus="{{stat.stat}}" data-magic="{{stat.magic}}" data-label="{{localize stat.label}}" data-stat="{{id}}">Magic (d4)</button>
+            </div>
             <select name="system.stats.{{id}}.value">
               <option value="d4" {{#if (eq stat.value "d4")}}selected{{/if}}>d4</option>
               <option value="d6" {{#if (eq stat.value "d6")}}selected{{/if}}>d6</option>
