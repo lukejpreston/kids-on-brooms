@@ -6,6 +6,8 @@
     "StatFlight": "Flight",
     "StatCharm": "Charm",
     "StatGrit": "Grit",
+    "StatBonus": "STAT",
+    "MagicBonus": "MAGIC",
     "AdversityTokens": "Adversity Tokens",
     "Trope": "Trope",
     "Grade": "Grade",
