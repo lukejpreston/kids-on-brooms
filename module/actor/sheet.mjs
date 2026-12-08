@@ -42,10 +42,17 @@ export class KidsOnBroomsActorSheet extends ActorSheet {
     const dataset = element.dataset;
 
     if (dataset.roll) {
+      const statBonus = Number(dataset.statBonus) || 0;
       const magic = Number(dataset.magic) || 0;
-      const formula = magic > 0 ? `1${dataset.roll} + ${magic}` : `1${dataset.roll}`;
+      const totalBonus = statBonus + magic;
+      const formula = totalBonus !== 0
+        ? `1${dataset.roll} + ${totalBonus}`
+        : `1${dataset.roll}`;
       const baseLabel = dataset.label ? `Rolling ${dataset.label}` : "";
-      const flavor = magic > 0 ? `${baseLabel} (Magic +${magic})`.trim() : baseLabel;
+      const parts = [];
+      if (statBonus !== 0) parts.push(`Stat ${statBonus >= 0 ? "+" : ""}${statBonus}`);
+      if (magic !== 0) parts.push(`Magic ${magic >= 0 ? "+" : ""}${magic}`);
+      const flavor = parts.length ? `${baseLabel} (${parts.join(", ")})`.trim() : baseLabel;
 
       const roll = new Roll(formula, this.actor.getRollData());
       await roll.evaluate();
