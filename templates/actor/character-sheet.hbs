@@ -27,7 +27,8 @@
       <div class="stats-grid">
         {{#each system.stats as |stat id|}}
           <div class="stat-box">
-            <label class="stat-label rollable" data-roll="{{stat.value}}" data-label="{{localize stat.label}}">{{localize stat.label}}</label>
+            <label class="stat-label" data-stat="{{id}}">{{localize stat.label}}</label>
+            <button type="button" class="roll-stat" data-roll="{{stat.value}}" data-magic="{{stat.magic}}" data-label="{{localize stat.label}}" data-stat="{{id}}">Roll {{stat.value}}</button>
             <select name="system.stats.{{id}}.value">
               <option value="d4" {{#if (eq stat.value "d4")}}selected{{/if}}>d4</option>
               <option value="d6" {{#if (eq stat.value "d6")}}selected{{/if}}>d6</option>
@@ -70,7 +71,14 @@
       </div>
       <div class="detail-field">
         <label>{{localize "KOB.Description"}}</label>
-        {{editor system.details.description target="system.details.description" button=true owner=owner editable=editable}}
+        <textarea name="system.details.description" rows="6">{{system.details.description}}</textarea>
+      </div>
+    </div>
+
+    <div class="tab inventory" data-group="primary" data-tab="inventory">
+      <div class="detail-field">
+        <label>{{localize "KOB.Inventory"}}</label>
+        <textarea name="system.inventory" rows="10">{{system.inventory}}</textarea>
       </div>
     </div>
   </section>
