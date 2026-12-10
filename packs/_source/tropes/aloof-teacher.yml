@@ -1,0 +1,33 @@
+_id: aloofTeacher0001
+_key: "!items!aloofTeacher0001"
+name: Aloof Teacher
+type: trope
+img: icons/svg/book.svg
+system:
+  description: ""
+  age: Faculty
+  stats:
+    flight: d20
+    brains: d12
+    grit: d10
+    charm: d8
+    brawn: d6
+    fight: d4
+  strengths:
+    - Cool Under Pressure
+    - Easygoing
+    - Lucky
+    - Gifted
+  flaws:
+    - Clumsy
+    - Conspicuous
+    - Blunt
+  questions:
+    - How much of your aloof persona is sincere and how much of it is affected?
+    - Who do you feel a real connection with, and do they know?
+effects: []
+flags: {}
+folder: null
+sort: 0
+ownership:
+  default: 0

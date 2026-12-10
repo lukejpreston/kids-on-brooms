@@ -93,4 +93,48 @@ export class KidsOnBroomsActorSheet extends ActorSheet {
       rollMode: game.settings.get("core", "rollMode")
     });
   }
+
+  /** @override */
+  async _onDropItem(event, data) {
+    if ( !this.actor.isOwner ) return false;
+    const item = await Item.implementation.fromDropData(data);
+    if ( item?.type !== "trope" ) return super._onDropItem(event, data);
+    return this._onDropTrope(item);
+  }
+
+  /**
+   * Handle dropping a trope onto the character sheet, applying its details without embedding the item.
+   * @param {Item} trope   The trope item being dropped
+   * @private
+   */
+  _onDropTrope(trope) {
+    const statLabels = {
+      flight: "KOB.StatFlight",
+      brains: "KOB.StatBrains",
+      grit: "KOB.StatGrit",
+      charm: "KOB.StatCharm",
+      brawn: "KOB.StatBrawn",
+      fight: "KOB.StatFight"
+    };
+    const lines = [];
+    const stats = Object.entries(statLabels)
+      .map(([key, label]) => trope.system.stats?.[key] ? `${game.i18n.localize(label)} ${trope.system.stats[key]}` : null)
+      .filter(Boolean);
+    if ( stats.length ) lines.push(`${game.i18n.localize("KOB.Stats")}: ${stats.join(", ")}`);
+    if ( trope.system.strengths?.length ) {
+      lines.push(`${game.i18n.localize("KOB.LikelyStrengths")}: ${trope.system.strengths.join(", ")}`);
+    }
+    if ( trope.system.flaws?.length ) {
+      lines.push(`${game.i18n.localize("KOB.LikelyFlaws")}: ${trope.system.flaws.join(", ")}`);
+    }
+    if ( trope.system.questions?.length ) {
+      lines.push(`${game.i18n.localize("KOB.Questions")}:`);
+      lines.push(...trope.system.questions.map(q => `- ${q}`));
+    }
+    return this.actor.update({
+      "system.details.trope": trope.name,
+      "system.details.age": trope.system.age,
+      "system.details.description": lines.join("\n")
+    });
+  }
 }

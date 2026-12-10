@@ -29,7 +29,19 @@
       "path": "lang/en.json"
     }
   ],
-  "packs": [],
+  "packs": [
+    {
+      "name": "tropes",
+      "label": "Tropes",
+      "system": "kids-on-brooms",
+      "path": "packs/tropes",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
   "primaryTokenAttribute": "stats.grit.value",
   "template": "template.json"
 }

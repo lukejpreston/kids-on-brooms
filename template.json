@@ -37,7 +37,22 @@
     }
   },
   "Item": {
-    "types": ["strength", "flaw", "equipment"],
+    "types": ["strength", "flaw", "equipment", "trope"],
+    "trope": {
+      "description": "",
+      "age": "",
+      "stats": {
+        "flight": "d4",
+        "brains": "d4",
+        "grit": "d4",
+        "charm": "d4",
+        "brawn": "d4",
+        "fight": "d4"
+      },
+      "strengths": [],
+      "flaws": [],
+      "questions": []
+    },
     "strength": {
       "description": ""
     },

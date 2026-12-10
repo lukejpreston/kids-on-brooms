@@ -28,6 +28,18 @@
     "Schoolbag": "SCHOOLBAG",
     "TropeQuestions": "TROPE QUESTIONS",
     "TropeQuestionsHint": "Share these answers with the GM",
-    "Strengths": "STRENGTHS"
+    "Strengths": "STRENGTHS",
+    "LikelyStrengths": "Likely Strengths",
+    "LikelyFlaws": "Likely Flaws",
+    "Stats": "Stats",
+    "Questions": "Questions"
+  },
+  "TYPES": {
+    "Item": {
+      "strength": "Strength",
+      "flaw": "Flaw",
+      "equipment": "Equipment",
+      "trope": "Trope"
+    }
   }
 }

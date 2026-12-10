@@ -1,2 +1,5 @@
 game
 .DS_Store
+node_modules/
+packs/*
+!packs/_source/
