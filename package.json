@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build:db": "node ./utils/packs.mjs pack",
-    "build:json": "node ./utils/packs.mjs unpack"
+    "build:json": "node ./utils/packs.mjs unpack",
+    "postinstall": "npm run build:db"
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "^3.0.5"
