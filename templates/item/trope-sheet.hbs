@@ -1,0 +1,53 @@
+<form class="{{cssClass}}" autocomplete="off">
+  <header class="sheet-header">
+    <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" height="100" width="100"/>
+    <div class="header-fields">
+      <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Name"/></h1>
+      <div class="detail-field">
+        <label>{{localize "KOB.Age"}}</label>
+        <input type="text" name="system.age" value="{{system.age}}"/>
+      </div>
+    </div>
+  </header>
+
+  <section class="sheet-body">
+    <div class="stats-grid">
+      {{#each stats as |stat|}}
+        <div class="stat-box">
+          <label class="stat-label">{{localize stat.label}}</label>
+          <select name="system.stats.{{stat.key}}">
+            <option value="d4" {{#if (eq stat.value "d4")}}selected{{/if}}>d4</option>
+            <option value="d6" {{#if (eq stat.value "d6")}}selected{{/if}}>d6</option>
+            <option value="d8" {{#if (eq stat.value "d8")}}selected{{/if}}>d8</option>
+            <option value="d10" {{#if (eq stat.value "d10")}}selected{{/if}}>d10</option>
+            <option value="d12" {{#if (eq stat.value "d12")}}selected{{/if}}>d12</option>
+            <option value="d20" {{#if (eq stat.value "d20")}}selected{{/if}}>d20</option>
+          </select>
+        </div>
+      {{/each}}
+    </div>
+
+    <div class="detail-field">
+      <label>{{localize "KOB.LikelyStrengths"}}</label>
+      <p class="hint">{{localize "KOB.OnePerLine"}}</p>
+      <textarea name="system.strengths" rows="4">{{strengthsText}}</textarea>
+    </div>
+
+    <div class="detail-field">
+      <label>{{localize "KOB.LikelyFlaws"}}</label>
+      <p class="hint">{{localize "KOB.OnePerLine"}}</p>
+      <textarea name="system.flaws" rows="4">{{flawsText}}</textarea>
+    </div>
+
+    <div class="detail-field">
+      <label>{{localize "KOB.Questions"}}</label>
+      <p class="hint">{{localize "KOB.OnePerLine"}}</p>
+      <textarea name="system.questions" rows="4">{{questionsText}}</textarea>
+    </div>
+
+    <div class="detail-field">
+      <label>{{localize "KOB.Description"}}</label>
+      <textarea name="system.description" rows="6">{{system.description}}</textarea>
+    </div>
+  </section>
+</form>

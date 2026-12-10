@@ -135,3 +135,23 @@
 .kids-on-brooms .broom-details label, .kids-on-brooms .wand-details label {
   font-weight: bold;
 }
+
+.kids-on-brooms.sheet.item {
+  min-width: 520px;
+  min-height: 400px;
+}
+
+.kids-on-brooms.sheet.item .stats-grid {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.kids-on-brooms.sheet.item .detail-field textarea {
+  width: 100%;
+}
+
+.kids-on-brooms .hint {
+  font-size: 0.85em;
+  font-style: italic;
+  margin: 2px 0;
+}

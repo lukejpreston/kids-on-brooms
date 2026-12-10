@@ -32,7 +32,8 @@
     "LikelyStrengths": "Likely Strengths",
     "LikelyFlaws": "Likely Flaws",
     "Stats": "Stats",
-    "Questions": "Questions"
+    "Questions": "Questions",
+    "OnePerLine": "One per line"
   },
   "TYPES": {
     "Item": {
